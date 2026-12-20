@@ -81,8 +81,8 @@ class NoiseTiling(inkex.EffectExtension):
 
         area_x = anchor_bbox.left
         area_y = anchor_bbox.top
-        area_w = self.options.width
-        area_h = self.options.height
+        area_w = self.svg.viewport_to_unit(self.options.width, "px")
+        area_h = self.svg.viewport_to_unit(self.options.height, "px")
 
         # ---- Seed ----
         if self.options.seed and self.options.seed > 0:
@@ -196,7 +196,7 @@ class NoiseTiling(inkex.EffectExtension):
         obj_index = {id(o): i for i, o in enumerate(selected_objs)}
 
         placed_arr = np.empty((0, 4), dtype=np.float64)
-        pad = float(self.options.padding)
+        pad = self.svg.viewport_to_unit(self.options.padding, "px")
 
         new_elems = []
         for k in range(n_acc):
